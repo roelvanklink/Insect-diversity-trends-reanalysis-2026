@@ -1055,7 +1055,7 @@ l<- paste(brks, paste0(round(perc,1), "%"),sep = "\n")
 pop0sum <- as.data.frame(readRDS("inlaPop0T1SUMMARY.rds"))[ 2, ]
 pop0Marg<- readRDS("inlaPop0T1Marginal.rds" )
 pop0Marg$CG<- "0% \n(absent at start)"
-pop0Marg$xc <- pop0Marg$x + corr1CG1 # apply correction factor to whole posterior
+pop0Marg$xc <- pop0Marg$x + corr1CG0 # apply correction factor to whole posterior
 pop0rand<- readRDS("inlaPop0T1allRandomSlopes.rds" )
 
 
@@ -1542,15 +1542,15 @@ pop4rand<- readRDS("inlaPop4T1randomSlopes.rds" )
 pop5rand<- readRDS("inlaPop5T1randomSlopes.rds" )
 
 pop5rand$pop5Slope<- pop5rand$slope + corr1CG5
-pop5rand$pop5SlopeSD<- pop5rand$`DataID_Slope_ sd` + corr1CG5
+pop5rand$pop5SlopeSD<- pop5rand$`DataID_Slope_ sd` # SD is not shifted by the RtM correction
 pop4rand$pop4Slope<- pop4rand$slope + corr1CG4
-pop4rand$pop4SlopeSD<- pop4rand$`DataID_Slope_ sd` + corr1CG4
+pop4rand$pop4SlopeSD<- pop4rand$`DataID_Slope_ sd` # SD is not shifted by the RtM correction
 pop3rand$pop3Slope<- pop3rand$slope + corr1CG3
-pop3rand$pop3SlopeSD<- pop3rand$`DataID_Slope_ sd` + corr1CG3
+pop3rand$pop3SlopeSD<- pop3rand$`DataID_Slope_ sd` # SD is not shifted by the RtM correction
 pop2rand$pop2Slope<- pop2rand$slope + corr1CG2
-pop2rand$pop2SlopeSD<- pop2rand$`DataID_Slope_ sd` + corr1CG2
+pop2rand$pop2SlopeSD<- pop2rand$`DataID_Slope_ sd` # SD is not shifted by the RtM correction
 pop1rand$pop1Slope<- pop1rand$slope + corr1CG1
-pop1rand$pop1SlopeSD<- pop1rand$`DataID_Slope_ sd` + corr1CG1
+pop1rand$pop1SlopeSD<- pop1rand$`DataID_Slope_ sd` # SD is not shifted by the RtM correction
 
 
 randomSlopes4<- merge(pop5rand[, c( "Datasource_ID", "Datasource_name",  "pop5Slope", "pop5SlopeSD") ],  
